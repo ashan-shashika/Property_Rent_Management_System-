@@ -26,17 +26,40 @@ This repository contains a Jupyter Notebook used to generate **fully synthetic**
 
 ---
 
-## 📂 Files Included
+## 🔐 Database Keys Overview
 
-- `rent_managment_dummy_data.ipynb` – Notebook generating synthetic datasets  
-- Generated CSV files (users, roles, units, unit_details, viewing_slots, slot_bookings)  
-- SQL schema resources (if included)
+### 🔑 Primary Keys (PK)
+
+| Table          | Primary Key |
+|----------------|-------------|
+| users          | user_id     |
+| roles          | role_id     |
+| units          | unit_id     |
+| unit_details   | unit_id     |
+| viewing_slots  | slot_id     |
+| slot_bookings  | booking_id  |
 
 ---
 
-## 🎯 Purpose
+### 🔗 Foreign Keys (FK)
 
-This project was developed for academic learning, testing, and demonstration.  
-All data is **100% synthetic**, ethically safe, and suitable for database experimentation.
+| Table          | Foreign Key     | References              |
+|----------------|------------------|--------------------------|
+| user_roles     | user_id         | users(user_id)          |
+| user_roles     | role_id         | roles(role_id)          |
+| units          | owner_user_id   | users(user_id)          |
+| unit_details   | unit_id         | units(unit_id)          |
+| viewing_slots  | unit_id         | units(unit_id)          |
+| viewing_slots  | owner_user_id   | users(user_id)          |
+| slot_bookings  | slot_id         | viewing_slots(slot_id)  |
+| slot_bookings  | user_id         | users(user_id)          |
+
+_All foreign keys use **ON DELETE CASCADE** to automatically remove dependent records._
 
 ---
+
+### 🧩 Composite Keys
+
+| Table       | Composite Key       | Purpose                             |
+|-------------|----------------------|-------------------------------------|
+| user_roles  | (user_id, role_id)   | Prevents duplicate role assignments |
